@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Certificates</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Minimal additions for landing page */
+    body.app {
+      background: #f7f7f7;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .app .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .app h1 {
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .controls select, .controls button {
+      font-size: 16px;
+      padding: 8px 10px;
+    }
+    .error {
+      color: #b00020;
+      margin: 10px 0;
+    }
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .student-card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: box-shadow .15s ease-in-out, transform .05s ease-in-out;
+    }
+    .student-card:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+    .student-card .name {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .student-card .sub {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="app">
+  <div class="container">
+    <h1>Study Certificates</h1>
+    <div class="controls">
+      <label for="classSelect">Class:</label>
+      <select id="classSelect">
+        <option value="" selected disabled>Select a class</option>
+      </select>
+      <span id="status" class="sub"></span>
+    </div>
+    <div id="error" class="error" style="display:none"></div>
+    <div id="studentsGrid" class="students-grid"></div>
+  </div>
+
+  <!-- Supabase client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Config (provide your Supabase URL and public anon key) -->
+  <script src="config.js"></script>
+  <!-- App logic -->
+  <script src="app.js"></script>
+</body>
+</html>
